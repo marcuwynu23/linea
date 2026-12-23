@@ -129,6 +129,18 @@ jobs:
           echo "Release files prepared:"
           ls -lh release/
 
+      - name: Generate checksums
+        shell: bash
+        run: |
+          for f in release/*.tar.gz release/*.zip; do
+            [ -f "$f" ] || continue
+            sha512sum "$f" > "${f}.sha512sum"
+            sha256sum "$f" > "${f}.sha256sum"
+            md5sum "$f" > "${f}.md5sum"
+          done
+          echo "Generated checksum files:"
+          ls -lh release/
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
